@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102a43">
+<title>Pengumuman SAS Semester 1 | Bahasa Indonesia 8E</title>
+<style>
+:root{--navy:#102a43;--blue:#2563eb;--teal:#14b8a6;--ink:#172b4d;--muted:#64748b;--bg:#f3f7fb;--line:#e5edf5}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(circle at 85% 5%,#dbeafe 0,transparent 28%),var(--bg);color:var(--ink);min-height:100vh}
+header{background:linear-gradient(120deg,#102a43,#174c72 65%,#0f766e);color:white;padding:34px 20px 76px}
+.top{max-width:900px;margin:auto}.tag{display:inline-flex;gap:8px;align-items:center;border:1px solid #ffffff45;background:#ffffff16;padding:7px 12px;border-radius:99px;font-size:12px;letter-spacing:.04em}
+h1{font-size:clamp(27px,5vw,42px);line-height:1.12;margin:18px 0 10px;letter-spacing:-.04em}.sub{color:#d8e8f5;line-height:1.6;margin:0;max-width:600px;font-size:15px}
+main{max-width:760px;margin:-46px auto 50px;padding:0 18px}.panel{background:white;border:1px solid #e7eef5;border-radius:22px;box-shadow:0 18px 50px #17324d14;padding:clamp(22px,5vw,34px)}
+.label{display:block;font-size:13px;font-weight:700;margin-bottom:9px;color:#334e68}.inputrow{display:flex;gap:10px}
+input{min-width:0;flex:1;border:1.5px solid #d7e2ec;border-radius:12px;padding:15px 16px;font:inherit;font-size:16px;outline:none;transition:.2s}
+input:focus{border-color:var(--blue);box-shadow:0 0 0 4px #2563eb18}
+button{border:0;border-radius:12px;background:var(--blue);color:white;font:inherit;font-weight:700;padding:0 22px;cursor:pointer;transition:.2s}
+button:hover{background:#1d4ed8;transform:translateY(-1px)}button:focus-visible{outline:3px solid #93c5fd;outline-offset:3px}
+.hint{font-size:12px;color:var(--muted);margin:10px 0 0}.error{display:none;margin-top:14px;padding:12px 14px;background:#fff1f2;color:#be123c;border-radius:10px;font-size:13px}
+.result{display:none;margin-top:20px;border:1px solid var(--line);border-radius:18px;overflow:hidden;animation:appear .35s ease}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.resulthead{padding:22px;background:linear-gradient(120deg,#eff6ff,#f0fdfa);border-bottom:1px solid var(--line)}
+.resulthead small{color:var(--muted);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:10px}
+.student{font-size:21px;font-weight:800;margin:7px 0 2px;letter-spacing:-.025em}
+.classline{color:var(--muted);font-size:13px}
+.resultbody{padding:22px}
+.scorebox{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.scorelabel{font-size:12px;color:var(--muted);font-weight:700}.score{font-size:52px;font-weight:850;letter-spacing:-.06em;line-height:1.1;margin-top:4px}
+.status{padding:9px 13px;border-radius:99px;font-size:12px;font-weight:800}
+.pass{background:#dcfce7;color:#166534}.fail{background:#fff1f2;color:#be123c}
+.track{height:9px;background:#edf2f7;border-radius:99px;margin:18px 0 8px;overflow:hidden}.fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#2563eb,#14b8a6);width:0;transition:width .7s ease}
+.threshold{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+.note{margin-top:20px;padding:16px;border-radius:14px;background:#f8fafc;border:1px solid var(--line)}
+.note strong{font-size:13px;display:block;margin-bottom:6px}.note p{margin:0;color:#475569;font-size:14px;line-height:1.65}
+.note.good{background:#f0fdf4;border-color:#bbf7d0}.note.retry{background:#fff7ed;border-color:#fed7aa}
+.footer{text-align:center;color:#64748b;font-size:12px;line-height:1.7;margin:20px 8px 0}
+footer{text-align:center;color:#94a3b8;font-size:11px;padding:0 16px 28px}
+@media(max-width:520px){.inputrow{flex-direction:column}button{padding:15px}.panel{border-radius:18px}.resultbody{padding:18px}.score{font-size:46px}}
+</style></head>
+<body>
+<header><div class="top">
+<div class="tag">✦ PENGUMUMAN HASIL BELAJAR</div>
+<h1>Hasil Sumatif Akhir Semester 1</h1>
+<p class="sub">Mata Pelajaran Bahasa Indonesia · Kelas VIII E<br>Masukkan nomor peserta ujian untuk melihat hasil belajarmu.</p>
+</div></header>
+<main><section class="panel">
+<label class="label" for="nopes">Nomor Peserta Ujian (Nopes)</label>
+<div class="inputrow"><input id="nopes" type="text" inputmode="numeric" maxlength="9" placeholder="Contoh: 032438501" autocomplete="off" aria-label="Nomor peserta ujian"><button id="check">Lihat Nilai&nbsp; →</button></div>
+<p class="hint">Pastikan 9 digit nomor peserta yang kamu masukkan sudah benar.</p>
+<div id="error" class="error" role="alert">Nomor peserta tidak ditemukan. Periksa kembali nomor yang kamu masukkan.</div>
+<div id="result" class="result" aria-live="polite">
+<div class="resulthead"><small>Identitas Peserta</small><div class="student" id="studentName"></div><div class="classline">Kelas VIII E · Bahasa Indonesia</div></div>
+<div class="resultbody">
+<div class="scorebox"><div><div class="scorelabel">NILAI SUMATIF</div><div class="score" id="score"></div></div><div id="status" class="status"></div></div>
+<div class="track"><div class="fill" id="fill"></div></div>
+<div class="threshold"><span>0</span><span>KKM: 73</span><span>100</span></div>
+<div class="note" id="motivation"><strong>Pesan untukmu ✨</strong><p id="message"></p></div>
+</div></div>
+</section>
+<div class="footer">“Terus belajar, terus bertumbuh. Setiap proses memiliki arti.”<br>Gunakan hasil ini sebagai bahan refleksi untuk menjadi lebih baik.</div>
+</main><footer>Bahasa Indonesia · Kelas VIII E<br><span style="color:#64748b">Created By: Sahala Aulia Siregar, S.Pd.</span></footer>
+<script>
+const students = [{"name": "ADIT AQILA PRANAJA", "score": 86, "nopes": "032438501", "motivation": "Pertahankan semangat belajarmu. Konsistensi kecil hari ini akan membawa hasil besar esok hari."}, {"name": "ANDRE SAPUTRA", "score": 44, "nopes": "032438502", "motivation": "Kamu punya kesempatan untuk berkembang. Jadikan hasil ini sebagai awal untuk belajar lebih giat."}, {"name": "ARDO FERDIANSYAH", "score": 56, "nopes": "032438503", "motivation": "Jangan takut mencoba lagi. Setiap latihan membuatmu semakin dekat dengan keberhasilan."}, {"name": "ARMELITA DZAKIYYA SAKHI", "score": 82, "nopes": "032438504", "motivation": "Teruslah membaca, bertanya, dan berlatih. Kemampuan hebat tumbuh dari rasa ingin tahu."}, {"name": "ARYA FIRMANSYAH", "score": 84, "nopes": "032438505", "motivation": "Hasil hari ini bukan batas kemampuanmu. Tetap percaya diri dan tunjukkan usaha terbaikmu."}, {"name": "ATIKA ZAHRA RATIFA", "score": 66, "nopes": "032438506", "motivation": "Langkah kecil tetap berarti. Fokus pada kemajuanmu, bukan membandingkan diri dengan orang lain."}, {"name": "DANIAN ALIF RAFANGGA", "score": 84, "nopes": "032438507", "motivation": "Kesalahan adalah bagian dari proses belajar. Bangkit, perbaiki, dan coba lagi dengan lebih yakin."}, {"name": "DHIMAS CAHYA PUTRA ARISTA", "score": 84, "nopes": "032438508", "motivation": "Terus asah kemampuan berbahasamu. Ide dan kata-katamu punya potensi yang luar biasa."}, {"name": "FAISHAL NAILU JINAN", "score": 76, "nopes": "032438509", "motivation": "Belajar dengan tekun dan teratur akan membuatmu semakin siap menghadapi tantangan berikutnya."}, {"name": "HAFIZH ZAKKI ARROYYAN", "score": 60, "nopes": "032438510", "motivation": "Jangan menyerah ketika menemui kesulitan. Kamu bisa berkembang lebih jauh dengan usaha dan kesabaran."}, {"name": "ILHAM ALIFIAN", "score": 74, "nopes": "032438511", "motivation": "Pertahankan semangat belajarmu. Konsistensi kecil hari ini akan membawa hasil besar esok hari."}, {"name": "KANAYA INDAH KUSUMA", "score": 78, "nopes": "032438512", "motivation": "Kamu punya kesempatan untuk berkembang. Jadikan hasil ini sebagai awal untuk belajar lebih giat."}, {"name": "KEYLA CITRA SARI", "score": 76, "nopes": "032438513", "motivation": "Jangan takut mencoba lagi. Setiap latihan membuatmu semakin dekat dengan keberhasilan."}, {"name": "LUTFIA ALHUSNA", "score": 66, "nopes": "032438514", "motivation": "Teruslah membaca, bertanya, dan berlatih. Kemampuan hebat tumbuh dari rasa ingin tahu."}, {"name": "MARSYA ADELIA", "score": 76, "nopes": "032438515", "motivation": "Hasil hari ini bukan batas kemampuanmu. Tetap percaya diri dan tunjukkan usaha terbaikmu."}, {"name": "MAURA RAHMANTA OCTATASYA PUTRI", "score": 74, "nopes": "032438516", "motivation": "Langkah kecil tetap berarti. Fokus pada kemajuanmu, bukan membandingkan diri dengan orang lain."}, {"name": "MUHAMMAD AL FACHRI", "score": 80, "nopes": "032438517", "motivation": "Kesalahan adalah bagian dari proses belajar. Bangkit, perbaiki, dan coba lagi dengan lebih yakin."}, {"name": "NENENG NUR AZZIZAH", "score": 70, "nopes": "032438518", "motivation": "Terus asah kemampuan berbahasamu. Ide dan kata-katamu punya potensi yang luar biasa."}, {"name": "NOVIRA EKA ARYANTI", "score": 82, "nopes": "032438519", "motivation": "Belajar dengan tekun dan teratur akan membuatmu semakin siap menghadapi tantangan berikutnya."}, {"name": "REVI ISNAINI", "score": 82, "nopes": "032438520", "motivation": "Jangan menyerah ketika menemui kesulitan. Kamu bisa berkembang lebih jauh dengan usaha dan kesabaran."}, {"name": "RIDHO ANDIKA PRATAMA", "score": 50, "nopes": "032438521", "motivation": "Pertahankan semangat belajarmu. Konsistensi kecil hari ini akan membawa hasil besar esok hari."}, {"name": "RISKI APRIANTO", "score": 52, "nopes": "032438522", "motivation": "Kamu punya kesempatan untuk berkembang. Jadikan hasil ini sebagai awal untuk belajar lebih giat."}, {"name": "SHINTA NOVIA DARMAYANTI", "score": 74, "nopes": "032438523", "motivation": "Jangan takut mencoba lagi. Setiap latihan membuatmu semakin dekat dengan keberhasilan."}, {"name": "WILDAN HASYA ALKHALIFY", "score": 78, "nopes": "032438524", "motivation": "Teruslah membaca, bertanya, dan berlatih. Kemampuan hebat tumbuh dari rasa ingin tahu."}, {"name": "YOPAN SATRIA ALAM", "score": 64, "nopes": "032438525", "motivation": "Hasil hari ini bukan batas kemampuanmu. Tetap percaya diri dan tunjukkan usaha terbaikmu."}, {"name": "ZAHRA SALSABILA", "score": 80, "nopes": "032438526", "motivation": "Langkah kecil tetap berarti. Fokus pada kemajuanmu, bukan membandingkan diri dengan orang lain."}, {"name": "ZASKIA APRILIANI SHOLIKHAH", "score": 74, "nopes": "032438527", "motivation": "Kesalahan adalah bagian dari proses belajar. Bangkit, perbaiki, dan coba lagi dengan lebih yakin."}];
+const field=document.getElementById('nopes'), result=document.getElementById('result'), error=document.getElementById('error');
+function showResult(){
+ const code=field.value.trim();
+ const found=students.find(s=>s.nopes===code);
+ error.style.display='none';result.style.display='none';
+ if(!/^\d{9}$/.test(code)||!found){error.style.display='block';return;}
+ const passed=found.score>=73;
+ document.getElementById('studentName').textContent=found.name;
+ document.getElementById('score').textContent=found.score;
+ const status=document.getElementById('status');status.textContent=passed?'✓ LULUS':'↗ PERLU REMEDIAL';
+ status.className='status '+(passed?'pass':'fail');
+ document.getElementById('fill').style.width=found.score+'%';
+ const note=document.getElementById('motivation');note.className='note '+(passed?'good':'retry');
+ document.getElementById('message').textContent=found.motivation;
+ result.style.display='block';
+ result.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+document.getElementById('check').addEventListener('click',showResult);
+field.addEventListener('keydown',e=>{if(e.key==='Enter')showResult()});
+</script></body></html>
